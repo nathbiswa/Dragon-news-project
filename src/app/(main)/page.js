@@ -1,7 +1,10 @@
+import { redirect } from "next/navigation";
 
 
-export default function Home() {
-  return (
-    <h2 className="text-2xl text-red-300">Home Page</h2>
-  );
+const defoleCategoyId = "01";
+
+export default async function Home() {
+
+  redirect(`/category/${defoleCategoyId}`);
+
 }

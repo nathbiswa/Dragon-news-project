@@ -1,9 +1,17 @@
+"use client"
 import Link from 'next/link';
 import avatarUser from "@/assets/user.png";
 import Image from 'next/image';
 import NavLink from './NavLink';
+import { authClient } from '@/lib/auth-client';
+
 
 const Navbar = () => {
+
+
+    const { data: session, isPending } = authClient.useSession();
+    const user = session?.user;
+    console.log(user, "user");
     return (
         <div className='container mx-auto flex justify-between items-center py-4 mt-5'>
             <div></div>
@@ -18,10 +26,17 @@ const Navbar = () => {
                     <NavLink href="/career">Career</NavLink>
                 </li>
             </ul>
-            <div className='flex items-center gap-4'>
-                <Image src={avatarUser} alt="User" width={50} height={50} />
-                <button className='btn bg-pink-500 text-white'>Login</button>
-            </div>
+
+            {isPending ? <span className="loading loading-spinner loading-xl"></span> : user ? <div className='flex items-center gap-4'>
+                <h2>Hello: {user?.name}</h2>
+                <Image className="rounded-full" src={user?.image || avatarUser}
+                    alt="user Avatar" width={50} height={50} />
+                <button className='btn bg-pink-500 text-white' onClick={async () => await authClient.signOut()}>Logout</button>
+            </div> :
+                <Link href="/login">
+                    <button className='btn bg-pink-500 text-white'>Login</button>
+                </Link>
+            }
         </div >
     );
 };
